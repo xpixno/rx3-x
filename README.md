@@ -214,3 +214,4 @@ Build the current shim, then create a separate executable candidate with `python
 
 The fourth range becomes25%, including original counter artwork and hundredths tempo display. `generate-tempo25-label.py` and `generate-mixer-labels.py` regenerate label headers using ImageMagick and Liberation Sans. The native artwork hook checks the patched engine and snapshot tables, image dimensions and format before writing. Runtime status `rx3_tempo25_artwork_state` is1 after success, negative on validation failure. Use the matching executable and shim as a pair.
 "# rx3-x" 
+"# rx3-x" 
