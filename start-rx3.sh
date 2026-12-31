@@ -25,8 +25,21 @@ if ! pgrep -f '^(/home/pompu_5/|./)rx3-touch-bridge /dev/input/' >/dev/null; the
  nohup /home/pompu_5/rx3-touch-bridge /dev/input/by-path/platform-1f00080000.i2c-event /home/pompu_5/rx3-rootfs/dev/tsc2007_2-0048 --fullscreen > /home/pompu_5/rx3-touch.log 2>&1 < /dev/null 9>&- &
 fi
 # A repeated start also restores missing helper processes.
-if ! pgrep -f '^python3 (/home/pompu_5/)?flx6-rx3.py$' >/dev/null; then
- nohup python3 /home/pompu_5/flx6-rx3.py > /home/pompu_5/rx3-midi.log 2>&1 < /dev/null 9>&- &
+# Detect which controller is connected (FLX4 or FLX6)
+CONTROLLER=""
+if amidi -l 2>/dev/null | grep -q 'DDJ-FLX4'; then
+  CONTROLLER="flx4"
+elif amidi -l 2>/dev/null | grep -q 'DDJ-FLX6'; then
+  CONTROLLER="flx6"
+fi
+
+if [ -n "$CONTROLLER" ]; then
+  if ! pgrep -f "^python3 (/home/pompu_5/)?${CONTROLLER}-rx3.py$" >/dev/null; then
+    nohup python3 /home/pompu_5/${CONTROLLER}-rx3.py > /home/pompu_5/rx3-midi.log 2>&1 < /dev/null 9>&- &
+    echo "Started ${CONTROLLER}-rx3.py MIDI bridge"
+  fi
+else
+  echo "Warning: No DDJ-FLX4 or DDJ-FLX6 controller detected via MIDI"
 fi
 if [ "$new_player" = 0 ]; then
  echo 'RX3 already running; checked display, touch, and MIDI helpers.'
